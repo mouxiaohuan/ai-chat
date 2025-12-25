@@ -1,0 +1,16 @@
+{
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "framework": "nextjs",
+  "functions": {
+    "app/api/chat/route.ts": {
+      "maxDuration": 60,
+      "memory": 1024
+    }
+  },
+  "env": {
+    "DEEPSEEK_API_KEY": "@deepseek_api_key"
+  },
+  "regions": ["hkg1"] // 使用香港区域，国内访问更快
+}

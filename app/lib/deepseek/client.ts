@@ -1,22 +1,5 @@
 import { OpenAI } from 'openai';
 
-// DeepSeek客户端（兼容OpenAI SDK）
-export const deepseek = new OpenAI({
-    apiKey: process.env.DEEPSEEK_API_KEY,
-    baseURL: process.env.DEEPSEEK_API_BASE || 'https://api.deepseek.com',
-    defaultHeaders: {
-        'Content-Type': 'application/json',
-    },
-});
-
-// 使用Vercel AI SDK（推荐，更好的流式支持）
-import { createOpenAI } from '@ai-sdk/openai';
-
-export const openai = createOpenAI({
-    apiKey: process.env.DEEPSEEK_API_KEY,
-    baseURL: process.env.DEEPSEEK_API_BASE || 'https://api.deepseek.com',
-});
-
 // 多模型配置
 export const MODELS = {
     'deepseek-chat': {

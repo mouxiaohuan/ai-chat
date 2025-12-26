@@ -5,8 +5,8 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { Send, Bot, User, Loader2, Sparkles, Zap, Code, Globe } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { MODELS } from '../../lib/deepseek/client';
-import { CHINESE_SYSTEM_PROMPTS } from '../../lib/deepseek/chinese-optimizer';
+import { MODELS } from '@/lib/deepseek/client';
+import { CHINESE_SYSTEM_PROMPTS } from '@/lib/deepseek/chinese-optimizer';
 
 type Message = {
     id: string;
@@ -56,19 +56,19 @@ export default function DeepSeekChat() {
             general: CHINESE_SYSTEM_PROMPTS.default,
             code: CHINESE_SYSTEM_PROMPTS.coder,
             creative: `你是一个充满创意的助手，擅长：
-1. 故事创作和情节设计
-2. 诗歌和散文写作
-3. 创意头脑风暴
-4. 艺术灵感启发
+                        1. 故事创作和情节设计
+                        2. 诗歌和散文写作
+                        3. 创意头脑风暴
+                        4. 艺术灵感启发
 
-请发挥你的创意，让回答充满想象力！`,
+                        请发挥你的创意，让回答充满想象力！`,
             academic: `你是一个学术研究助手，特点：
-1. 严谨的学术态度
-2. 准确的文献引用格式
-3. 研究方法的建议
-4. 论文写作指导
+                        1. 严谨的学术态度
+                        2. 准确的文献引用格式
+                        3. 研究方法的建议
+                        4. 论文写作指导
 
-请保持专业、严谨的回答风格。`,
+                        请保持专业、严谨的回答风格。`,
         };
 
         return modePrompts[chatMode];

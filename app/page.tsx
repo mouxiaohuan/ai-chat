@@ -1,10 +1,11 @@
-import Image from "next/image";
-import React from "react";
 import Layout from "./layout";
+import DeepSeekChat from "@/components/chat/DeepSeekChat";
 
 
 export default function Home() {
   return (
-    <Layout />
+    <Layout >
+      <DeepSeekChat />
+    </Layout>
   );
 }

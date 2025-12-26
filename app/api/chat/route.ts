@@ -1,5 +1,16 @@
-import { deepseek, MODELS } from '@/lib/deepseek/client';
+import { MODELS } from '@/lib/deepseek/client';
 import { NextRequest, NextResponse } from 'next/server';
+
+
+
+
+// 动态导入，避免在浏览器端执行
+async function getDeepSeekClient() {
+    // 动态导入服务器端客户端
+    const { deepseek } = await import('@/lib/deepseek/server-client');
+    return deepseek;
+}
+
 
 // 使用Edge Runtime以获得最佳性能
 export const runtime = 'edge';
@@ -8,16 +19,14 @@ export const maxDuration = 60; // 最大60秒
 export async function POST(req: NextRequest) {
     try {
         const { messages, model = 'deepseek-chat', stream = true } = await req.json();
-
+        const deepseek = await getDeepSeekClient();
         // 验证模型
         const selectedModel = MODELS[model as keyof typeof MODELS]?.id || 'deepseek-chat';
-
         // 转换消息格式（DeepSeek兼容OpenAI格式）
         const formattedMessages = messages.map((msg: { role: string; content: string }) => ({
             role: msg.role,
             content: msg.content,
         }));
-
         // DeepSeek特定参数（参考官方文档）
         const params: any = {
             model: selectedModel,
@@ -39,6 +48,7 @@ export async function POST(req: NextRequest) {
 
         // 流式响应
         if (stream) {
+
             const response = await deepseek.chat.completions.create(params);
 
             // 创建ReadableStream
@@ -92,6 +102,7 @@ export async function POST(req: NextRequest) {
             });
         }
     } catch (error: any) {
+
         console.error('DeepSeek API Error:', error);
 
         // 详细的错误处理

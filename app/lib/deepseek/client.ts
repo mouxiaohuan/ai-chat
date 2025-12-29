@@ -4,7 +4,7 @@ import { OpenAI } from 'openai';
 export const MODELS = {
     'deepseek-chat': {
         id: 'deepseek-chat',
-        name: 'DeepSeek Chat',
+        name: 'AI Chat',
         description: '通用对话模型',
         maxTokens: 8192,
         contextWindow: 32768,

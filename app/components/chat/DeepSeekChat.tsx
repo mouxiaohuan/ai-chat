@@ -24,7 +24,7 @@ export default function DeepSeekChat() {
         {
             id: '1',
             role: 'assistant',
-            content: '你好！我是DeepSeek助手，很高兴为你服务！有什么问题尽管问我吧～ 😊',
+            content: '你好！我是万豪AI助手，很高兴为你服务！有什么问题尽管问我吧～ 😊',
             timestamp: new Date(),
             model: 'deepseek-chat',
         },
@@ -210,10 +210,10 @@ export default function DeepSeekChat() {
 
     // 快捷输入示例
     const quickPrompts = [
-        { text: '帮我写一个React组件', icon: <Code className="w-4 h-4" />, mode: 'code' as ChatMode },
-        { text: '解释量子计算', icon: <Sparkles className="w-4 h-4" />, mode: 'academic' as ChatMode },
-        { text: '写一首关于春天的诗', icon: <Zap className="w-4 h-4" />, mode: 'creative' as ChatMode },
-        { text: '翻译这段英文', icon: <Globe className="w-4 h-4" />, mode: 'general' as ChatMode },
+        { text: '最近的万豪酒店在哪儿？', icon: <Code className="w-4 h-4" />, mode: 'code' as ChatMode },
+        { text: '最近的酒店有哪些性价比酒店？', icon: <Sparkles className="w-4 h-4" />, mode: 'academic' as ChatMode },
+        { text: '我想预定餐厅', icon: <Zap className="w-4 h-4" />, mode: 'creative' as ChatMode },
+        { text: '酒店提供哪些额外服务', icon: <Globe className="w-4 h-4" />, mode: 'general' as ChatMode },
     ];
 
     const handleQuickPrompt = (prompt: string, mode: ChatMode) => {
@@ -228,8 +228,8 @@ export default function DeepSeekChat() {
             <div className="p-4 border-b bg-white/80 backdrop-blur-sm">
                 <div className="max-w-6xl mx-auto flex flex-col sm:flex-row gap-4 items-start sm:items-center">
                     <div className="flex-1">
-                        <h1 className="text-2xl font-bold text-gray-800">DeepSeek智能助手</h1>
-                        <p className="text-sm text-gray-600">支持128K上下文 · 完全免费 · 中文优化</p>
+                        <h1 className="text-2xl font-bold text-gray-800">智能助手</h1>
+                        <p className="text-sm text-gray-600">支持128K上下文  中文优化</p>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
@@ -290,7 +290,7 @@ export default function DeepSeekChat() {
                                 <button
                                     key={idx}
                                     onClick={() => handleQuickPrompt(prompt.text, prompt.mode)}
-                                    className="flex items-center gap-2 px-4 py-2 bg-white border rounded-full hover:bg-gray-50 transition-colors text-sm"
+                                    className="flex items-center gap-2 px-4 py-2 bg-white border rounded-full text-gray-400 hover:bg-gray-50 transition-colors text-sm"
                                 >
                                     {prompt.icon}
                                     {prompt.text}
@@ -324,7 +324,7 @@ export default function DeepSeekChat() {
                                                     <div className="p-1 bg-gradient-to-r from-green-400 to-blue-500 rounded-lg">
                                                         <Bot className="w-4 h-4 text-white" />
                                                     </div>
-                                                    <span className="font-medium">DeepSeek助手</span>
+                                                    <span className="font-medium">AI助手</span>
                                                     {message.model && (
                                                         <span className="text-xs px-2 py-0.5 bg-gray-100 rounded">
                                                             {MODELS[message.model as keyof typeof MODELS]?.name || message.model}
@@ -424,7 +424,9 @@ export default function DeepSeekChat() {
                                 chatMode === 'code' ? '编程' :
                                     chatMode === 'creative' ? '创意' : '学术'
                                 }）`}
-                            className="w-full p-4 pr-14 border-2 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none transition-all"
+                            className="w-full p-4 pr-14 
+                            text-gray-400
+                            border-2 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none transition-all placeholder:text-gray-400"
                             rows={3}
                             disabled={isLoading}
                             onKeyDown={(e) => {
@@ -454,16 +456,6 @@ export default function DeepSeekChat() {
                         </div>
                     </div>
 
-                    <div className="flex justify-between items-center mt-3 text-xs text-gray-500">
-                        <div className="flex gap-4">
-                            <span>🚀 支持128K长上下文</span>
-                            <span>🎯 中文深度优化</span>
-                            <span>💫 完全免费使用</span>
-                        </div>
-                        <div>
-                            <span>Shift + Enter 换行，Enter 发送</span>
-                        </div>
-                    </div>
                 </form>
             </div>
         </div>

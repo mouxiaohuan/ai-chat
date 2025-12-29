@@ -12,5 +12,5 @@
   "env": {
     "DEEPSEEK_API_KEY": "@deepseek_api_key"
   },
-  "regions": ["hkg1"] // 使用香港区域，国内访问更快
+  "regions": ["hkg1"]
 }
